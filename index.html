@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivani Khopade | QA Engineer</title>
+<meta name="description" content="Shivani Mohan Khopade - QA Engineer: manual, automation (Selenium, Playwright) and API testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b14; --panel: rgba(255,255,255,.04); --line: rgba(255,255,255,.09);
+    --text: #e8ecf5; --muted: #9aa4b8; --a1: #7c5cff; --a2: #22d3ee; --a3: #f472b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: Outfit, "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  #bg { position: fixed; inset: 0; z-index: 0; }
+  .glow { position: fixed; width: 520px; height: 520px; border-radius: 50%; filter: blur(120px); opacity: .22; z-index: 0; pointer-events: none; }
+  .g1 { background: var(--a1); top: -160px; left: -140px; } .g2 { background: var(--a2); bottom: -200px; right: -160px; }
+  main, nav, footer { position: relative; z-index: 1; }
+
+  /* nav */
+  nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border: 1px solid var(--line);
+        background: rgba(7,11,20,.6); backdrop-filter: blur(14px); border-radius: 999px; z-index: 10; }
+  nav a { padding: 8px 16px; border-radius: 999px; font-size: 14px; color: var(--muted); transition: .25s; }
+  nav a:hover, nav a.active { color: #fff; background: rgba(124,92,255,.25); }
+
+  section { max-width: 1100px; margin: 0 auto; padding: 110px 24px 40px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 8px; }
+  h2 span, .grad { background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); margin-bottom: 36px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--a2); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* hero */
+  #home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+  .hello { font-family: "JetBrains Mono", monospace; color: var(--a2); margin-bottom: 14px; }
+  h1 { font-size: clamp(42px, 8vw, 88px); font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .role { font-size: clamp(20px, 3vw, 30px); margin: 16px 0 22px; color: var(--muted); min-height: 1.5em; }
+  .role b { color: #fff; font-weight: 600; } .cursor { display: inline-block; width: 3px; height: 1em; background: var(--a2); vertical-align: -3px; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .intro { max-width: 640px; color: var(--muted); font-size: 18px; }
+  .btns { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .btn { padding: 13px 26px; border-radius: 12px; font-weight: 600; transition: .25s; border: 1px solid var(--line); }
+  .btn.primary { background: linear-gradient(90deg, var(--a1), var(--a2)); border: 0; color: #070b14; box-shadow: 0 10px 30px rgba(124,92,255,.35); }
+  .btn:hover { transform: translateY(-3px); }
+  .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 13px; animation: float 2s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translate(-50%, 8px); } }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { padding: 26px 20px; text-align: center; }
+  .stat .num { font-size: 42px; font-weight: 800; }
+  .stat .lbl { color: var(--muted); font-size: 14px; }
+
+  /* cards + 3D tilt */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(8px);
+          transform-style: preserve-3d; transition: transform .15s ease-out, border-color .3s, box-shadow .3s; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(124,92,255,.18), transparent 45%); opacity: 0; transition: .3s; }
+  .card:hover { border-color: rgba(124,92,255,.5); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .card:hover::before { opacity: 1; }
+  .card > * { position: relative; }
+
+  .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: center; }
+  .avatar { aspect-ratio: 1; display: grid; place-items: center; font-size: 96px; font-weight: 800; }
+  .avatar .ring { position: absolute; inset: 18px; border-radius: 50%; border: 2px dashed rgba(34,211,238,.35); animation: spin 18s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .about-text { padding: 30px; } .about-text p { color: var(--muted); margin-bottom: 14px; }
+  .facts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill { padding: 26px; } .skill .ico { font-size: 30px; margin-bottom: 10px; }
+  .skill h3 { font-size: 19px; margin-bottom: 12px; } .skill .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--a1), var(--a2), transparent); }
+  .job { padding: 24px 26px; margin-bottom: 20px; }
+  .job::after { content: ""; position: absolute; left: -29px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--a2); box-shadow: 0 0 16px var(--a2); }
+  .job { overflow: visible; }
+  .job-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .job h3 { font-size: 20px; } .job .co { color: var(--a2); } .job .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+  .job ul { padding-left: 18px; color: var(--muted); } .job li { margin-bottom: 5px; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project { padding: 28px; display: flex; flex-direction: column; }
+  .project .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .project .emoji { font-size: 34px; } .project .kind { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--a3); }
+  .project h3 { font-size: 21px; margin-bottom: 8px; } .project p { color: var(--muted); margin-bottom: 16px; flex: 1; }
+  .code { font-family: "JetBrains Mono", monospace; font-size: 12.5px; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: #c9d1e3; margin-bottom: 16px; white-space: pre; overflow-x: auto; }
+  .code .k { color: var(--a1); } .code .s { color: #86efac; } .code .f { color: var(--a2); }
+
+  .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cert { padding: 24px; } .cert .ico { font-size: 28px; } .cert h3 { font-size: 17px; margin: 8px 0 4px; } .cert p { color: var(--muted); font-size: 14px; }
+  .edu { padding: 24px 26px; margin-bottom: 18px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .edu p { color: var(--muted); }
+
+  .contact { text-align: center; padding: 50px 30px; }
+  .contact h2 { margin-bottom: 12px; } .contact p { color: var(--muted); margin-bottom: 28px; }
+  .contact .btns { justify-content: center; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0 40px; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, 1fr); } .skills, .certs { grid-template-columns: 1fr 1fr; }
+    .projects, .about { grid-template-columns: 1fr; } .avatar { max-width: 260px; margin: 0 auto; width: 100%; }
+    nav a { padding: 7px 10px; font-size: 13px; }
+  }
+  @media (max-width: 560px) { .skills, .certs { grid-template-columns: 1fr; } nav a.hide-sm { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<nav>
+  <a href="#home" class="active">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience" class="hide-sm">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="home">
+    <div class="hello">&lt;hello world /&gt; I'm</div>
+    <h1>Shivani <span class="grad">Khopade</span></h1>
+    <div class="role">I do <b id="typed"></b><span class="cursor"></span></div>
+    <p class="intro">QA Engineer who breaks software before users do. I test real multi-tenant SaaS products and automate them with Selenium and Playwright.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="Shivani_Khopade_Resume.pdf" download>Download resume</a>
+    </div>
+    <div class="scroll">scroll ↓</div>
+  </section>
+
+  <section id="stats" style="padding-top:20px">
+    <div class="stats">
+      <div class="card stat reveal tilt"><div class="num grad" data-count="260">0</div><div class="lbl">test cases written</div></div>
+      <div class="card stat reveal tilt"><div class="num grad" data-count="60">0</div><div class="lbl">defects reported</div></div>
+      <div class="card stat reveal tilt"><div class="num grad" data-count="70">0</div><div class="lbl">Selenium regression tests</div></div>
+      <div class="card stat reveal tilt"><div class="num grad" data-count="4" data-plain="1">0</div><div class="lbl">SaaS apps tested</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="tag">01 / about</div>
+    <h2>About <span>me</span></h2>
+    <p class="sub">Curious tester, careful reporter, automation learner.</p>
+    <div class="about">
+      <div class="card avatar reveal tilt"><div class="ring"></div><span class="grad">SK</span></div>
+      <div class="card about-text reveal">
+        <p>I am a QA Engineer at <b style="color:#fff">InstaPlex Solutions Pvt. Ltd.</b>, Pune. I test four live multi-tenant SaaS web apps: CRM, hotel and event booking, partner management and real-estate.</p>
+        <p>I write test cases module by module and report defects with clear steps and screenshots. I also build automation in Selenium (Java) and Playwright (TypeScript), and test REST APIs for security and role permissions.</p>
+        <p>I am doing my Master of Computer Science (SPPU) alongside my job.</p>
+        <div class="facts"><span class="chip">📍 Pune, Maharashtra</span><span class="chip">🎓 MCS (pursuing)</span><span class="chip">🧪 Manual + Automation + API</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="tag">02 / skills</div>
+    <h2>Tech <span>stack</span></h2>
+    <p class="sub">Tools I use every day to find bugs and automate checks.</p>
+    <div class="skills">
+      <div class="card skill reveal tilt"><div class="ico">🤖</div><h3>Automation</h3><div class="chips"><span class="chip">Selenium WebDriver</span><span class="chip">Playwright</span><span class="chip">TestNG</span><span class="chip">Cucumber BDD</span><span class="chip">JUnit</span><span class="chip">POM</span></div></div>
+      <div class="card skill reveal tilt"><div class="ico">🔌</div><h3>API Testing</h3><div class="chips"><span class="chip">Postman</span><span class="chip">REST APIs</span><span class="chip">JWT auth</span><span class="chip">Role permissions</span><span class="chip">Data isolation</span></div></div>
+      <div class="card skill reveal tilt"><div class="ico">💻</div><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">SQL / MySQL</span><span class="chip">C / C++</span></div></div>
+      <div class="card skill reveal tilt"><div class="ico">🧪</div><h3>Testing</h3><div class="chips"><span class="chip">Functional</span><span class="chip">Regression</span><span class="chip">Smoke</span><span class="chip">UI</span><span class="chip">Access control</span><span class="chip">Payments (sandbox)</span></div></div>
+      <div class="card skill reveal tilt"><div class="ico">🛠️</div><h3>Tools</h3><div class="chips"><span class="chip">JIRA</span><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">Extent Reports</span><span class="chip">Chrome DevTools</span><span class="chip">Excel</span></div></div>
+      <div class="card skill reveal tilt"><div class="ico">📚</div><h3>Concepts</h3><div class="chips"><span class="chip">SDLC</span><span class="chip">STLC</span><span class="chip">Agile</span><span class="chip">Defect life cycle</span><span class="chip">Test design</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="tag">03 / experience</div>
+    <h2>Where I've <span>worked</span></h2>
+    <p class="sub">From internships to testing live products.</p>
+    <div class="timeline">
+      <div class="card job reveal">
+        <div class="job-head"><div><h3>QA Engineer / Software Tester</h3><div class="co">InstaPlex Solutions Pvt. Ltd., Pune</div></div><div class="when">Oct 2026 – Present</div></div>
+        <ul>
+          <li>Test four multi-tenant SaaS web apps (CRM, booking, partner, real-estate) on every release.</li>
+          <li>Wrote 260+ test cases and logged 60+ defects with steps, severity and screenshots for one app.</li>
+          <li>Built a Selenium (Java, TestNG, Maven) regression framework with 70+ tests and HTML reports.</li>
+          <li>Tested REST APIs for role permissions, cross-company data isolation, sandbox payments and an AI agent API.</li>
+          <li>Wrote Playwright (TypeScript) tests with saved login, HTML reports and failure traces.</li>
+        </ul>
+      </div>
+      <div class="card job reveal">
+        <div class="job-head"><div><h3>Software Trainee Intern</h3><div class="co">Showstopper (Remote)</div></div><div class="when">Apr 2026 – Jul 2026</div></div>
+        <ul><li>Tested Landing, Login, Registration and Add to Cart against the BRD for Guest, Admin, Seller and Buyer roles.</li><li>Wrote and executed test cases; reported defects with clear steps to reproduce.</li></ul>
+      </div>
+      <div class="card job reveal">
+        <div class="job-head"><div><h3>QA Intern – Manual Testing</h3><div class="co">Rent-Par (Remote)</div></div><div class="when">Feb 2026 – May 2026</div></div>
+        <ul><li>Functional, Smoke, Regression and UI testing; tracked defects in JIRA and prepared test reports.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="tag">04 / projects</div>
+    <h2>Things I've <span>automated</span></h2>
+    <p class="sub">Hover the cards, they move in 3D.</p>
+    <div class="projects">
+      <div class="card project reveal tilt">
+        <div class="top"><div class="emoji">🎭</div><div class="kind">Playwright · TypeScript</div></div>
+        <h3>Playwright UI Automation</h3>
+        <p>Login page and in-app tests with role-based locators, saved login state, HTML reports and traces. A known bug is tracked with test.fail().</p>
+<div class="code"><span class="k">test</span>(<span class="s">'Forgot password link'</span>, <span class="k">async</span> ({ page }) =&gt; {
+  <span class="k">await</span> page.<span class="f">goto</span>(<span class="s">'/auth/login'</span>);
+  <span class="k">await</span> <span class="f">expect</span>(page.<span class="f">getByRole</span>(<span class="s">'link'</span>,
+    { name: <span class="s">'Forgot password?'</span> })).<span class="f">toBeVisible</span>();
+});</div>
+        <div class="chips facts"><span class="chip">19 tests</span><span class="chip">storageState</span><span class="chip">HTML report</span></div>
+      </div>
+      <div class="card project reveal tilt">
+        <div class="top"><div class="emoji">☕</div><div class="kind">Selenium · Java · TestNG</div></div>
+        <h3>Regression Framework</h3>
+        <p>Module-wise TestNG suites, reusable base classes, listeners and an HTML report with screenshots for every failure.</p>
+<div class="code"><span class="k">@Test</span>
+<span class="k">public void</span> <span class="f">bookingsSearch</span>() {
+  ui.<span class="f">openMenu</span>(<span class="s">"Bookings"</span>);
+  ui.<span class="f">search</span>(<span class="s">"BK1001"</span>);
+  Assert.<span class="f">assertTrue</span>(ui.<span class="f">rowVisible</span>(<span class="s">"BK1001"</span>));
+}</div>
+        <div class="chips facts"><span class="chip">70+ tests</span><span class="chip">Maven</span><span class="chip">Suites</span></div>
+      </div>
+      <div class="card project reveal tilt">
+        <div class="top"><div class="emoji">🛒</div><div class="kind">Selenium · TestNG · POM</div></div>
+        <h3>SauceDemo &amp; OrangeHRM</h3>
+        <p>Automated login, product selection, cart, checkout and core HR workflows in Page Object Model frameworks with Extent Reports and Git.</p>
+        <div class="chips facts"><span class="chip">POM</span><span class="chip">Extent Reports</span><span class="chip">Git</span></div>
+      </div>
+      <div class="card project reveal tilt">
+        <div class="top"><div class="emoji">🥒</div><div class="kind">Cucumber · JUnit · BDD</div></div>
+        <h3>Flipkart BDD Automation</h3>
+        <p>Search, product selection and add to cart written as Gherkin feature files with step definitions, run with JUnit.</p>
+<div class="code"><span class="k">Scenario</span>: Add a product to cart
+  <span class="k">Given</span> I open Flipkart
+  <span class="k">When</span> I search for <span class="s">"headphones"</span>
+  <span class="k">Then</span> the product is added to cart</div>
+        <div class="chips facts"><span class="chip">Gherkin</span><span class="chip">Cucumber reports</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="tag">05 / education</div>
+    <h2>Learning <span>never stops</span></h2>
+    <p class="sub">Degrees and certifications.</p>
+    <div class="card edu reveal"><div><h3>Master of Computer Science (MCS)</h3><p>Rajgad Dnyanpeeth's Anantrao Thopate College, Bhor · SPPU</p></div><div class="tag">2025 – present</div></div>
+    <div class="card edu reveal"><div><h3>Bachelor of Computer Science (BCS) · CGPA 8.11</h3><p>Rajgad Dnyanpeeth's Anantrao Thopate College, Bhor · SPPU</p></div><div class="tag">2022 – 2025</div></div>
+    <div class="certs">
+      <div class="card cert reveal tilt"><div class="ico">🏅</div><h3>Master of Software Testing with AI</h3><p>IT Vedant</p></div>
+      <div class="card cert reveal tilt"><div class="ico">📜</div><h3>National Skill Development Certificate</h3><p>IT Vedant</p></div>
+      <div class="card cert reveal tilt"><div class="ico">💻</div><h3>MS-CIT</h3><p>Maharashtra State Certificate in IT</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card contact reveal">
+      <div class="tag">06 / contact</div>
+      <h2>Let's <span>work together</span></h2>
+      <p>Open to QA / SDET roles. I reply to every message.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:shivanimohankhopade710@gmail.com">✉️ Email me</a>
+        <a class="btn" href="https://linkedin.com/in/shivani-khopade-a65049357" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn" href="Shivani_Khopade_Resume.pdf" download>📄 Resume</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Designed &amp; tested by Shivani Khopade · 2026</footer>
+
+<!-- 3D background: Three.js -->
+<script type="module">
+  import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+  const canvas = document.getElementById('bg');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+  camera.position.z = 9;
+
+  // glowing wireframe shapes
+  const group = new THREE.Group(); scene.add(group);
+  const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 1), new THREE.MeshBasicMaterial({ color: 0x7c5cff, wireframe: true, transparent: true, opacity: .55 }));
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.1, .28, 140, 16), new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: .35 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.6, .015, 8, 120), new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: .5 }));
+  ring.rotation.x = Math.PI / 2.4;
+  group.add(ico, knot, ring);
+
+  // star particles
+  const N = 1400, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N * 3; i++) pos[i] = (Math.random() - .5) * 40;
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbfd4ff, size: .045, transparent: true, opacity: .8 }));
+  scene.add(stars);
+
+  let baseY = 0;
+  function resize() {
+    const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    group.position.x = w > 860 ? 4.3 : 0; baseY = w > 860 ? 0 : -4.6; group.scale.setScalar(w > 860 ? .9 : .55);
+  }
+  addEventListener('resize', resize); resize();
+
+  let mx = 0, my = 0, scrollY0 = 0;
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  addEventListener('scroll', () => { scrollY0 = scrollY; });
+
+  const clock = new THREE.Clock();
+  (function loop() {
+    const t = clock.getElapsedTime();
+    ico.rotation.x = t * .15; ico.rotation.y = t * .2;
+    knot.rotation.x = -t * .3; knot.rotation.y = t * .25;
+    ring.rotation.z = t * .1;
+    group.rotation.y += (mx * .8 - group.rotation.y) * .05;
+    group.rotation.x += (my * .5 - group.rotation.x) * .05;
+    group.position.y = baseY - scrollY0 * .004;
+    stars.rotation.y = t * .01 + mx * .1; stars.rotation.x = my * .1;
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+</script>
+
+<script>
+  // typed roles
+  const roles = ['Manual Testing', 'Selenium Automation', 'Playwright Testing', 'API Testing', 'Bug Hunting 🐞'];
+  const el = document.getElementById('typed'); let r = 0, c = 0, del = false;
+  (function type() {
+    const word = roles[r];
+    el.textContent = word.slice(0, c);
+    if (!del && c < word.length) c++;
+    else if (del && c > 0) c--;
+    else if (!del) { del = true; return setTimeout(type, 1400); }
+    else { del = false; r = (r + 1) % roles.length; }
+    setTimeout(type, del ? 45 : 85);
+  })();
+
+  // 3D tilt on cards + glow follows mouse
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const b = card.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+      if (card.classList.contains('tilt')) {
+        const rx = (y / b.height - .5) * -12, ry = (x / b.width - .5) * 12;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+      }
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // reveal on scroll + counters
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('show');
+    const n = en.target.querySelector('[data-count]');
+    if (n && !n.dataset.done) {
+      n.dataset.done = 1; const end = +n.dataset.count, plus = n.dataset.plain ? '' : '+'; let v = 0;
+      const step = () => { v += Math.ceil(end / 40); if (v >= end) { n.textContent = end + plus; return; } n.textContent = v; requestAnimationFrame(step); };
+      step();
+    }
+    io.unobserve(en.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+
+  // active nav link
+  const links = [...document.querySelectorAll('nav a')];
+  addEventListener('scroll', () => {
+    let cur = 'home';
+    document.querySelectorAll('main section[id]').forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  });
+</script>
+</body>
+</html>
