@@ -101,6 +101,21 @@
   .contact .btns { justify-content: center; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0 40px; }
 
+  /* hero photo + socials */
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 30px; }
+  .photo-wrap { position: relative; width: min(340px, 80%); aspect-ratio: 1; margin: 0 auto; }
+  .photo-wrap::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(from 0deg, var(--a1), var(--a2), var(--a3), var(--a1)); animation: spin 6s linear infinite; filter: blur(.5px); }
+  .photo-wrap::after { content: ""; position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,.35), transparent 65%); z-index: -1; }
+  .photo { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--bg); }
+  .badge { position: absolute; background: rgba(7,11,20,.85); border: 1px solid var(--line); backdrop-filter: blur(10px); border-radius: 14px; padding: 8px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; animation: bob 4s ease-in-out infinite; }
+  .badge.b1 { top: 8%; left: -18%; } .badge.b2 { bottom: 10%; right: -16%; animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .socials { display: flex; gap: 12px; margin-top: 26px; }
+  .socials a { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: .25s; }
+  .socials a:hover { transform: translateY(-4px); border-color: var(--a2); box-shadow: 0 8px 24px rgba(34,211,238,.25); }
+  .socials svg { width: 20px; height: 20px; fill: var(--text); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { order: -1; margin-top: 90px; } .photo-wrap { width: 190px; } .badge { display: none; } }
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
   .reveal.show { opacity: 1; transform: none; }
 
@@ -127,7 +142,7 @@
 </nav>
 
 <main>
-  <section id="home">
+  <section id="home"><div class="hero-grid"><div>
     <div class="hello">&lt;hello world /&gt; I'm</div>
     <h1>Shivani <span class="grad">Khopade</span></h1>
     <div class="role">I do <b id="typed"></b><span class="cursor"></span></div>
@@ -135,6 +150,10 @@
     <div class="btns">
       <a class="btn primary" href="#projects">View my work</a>
       <a class="btn" href="Shivani_Khopade_Resume.pdf" download>Download resume</a>
+    </div>
+    <div class="socials"><a href="https://linkedin.com/in/shivani-khopade-a65049357" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/shivanikhopade03" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="mailto:shivanimohankhopade710@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a></div>
+    </div>
+    <div class="hero-photo"><div class="photo-wrap"><img class="photo" src="photo.jpg" alt="Shivani Khopade"><div class="badge b1">🐞 Bug hunter</div><div class="badge b2">🤖 Automation</div></div></div>
     </div>
     <div class="scroll">scroll ↓</div>
   </section>
@@ -153,7 +172,7 @@
     <h2>About <span>me</span></h2>
     <p class="sub">Curious tester, careful reporter, automation learner.</p>
     <div class="about">
-      <div class="card avatar reveal tilt"><div class="ring"></div><span class="grad">SK</span></div>
+      <div class="card avatar reveal tilt"><img src="photo.jpg" alt="Shivani Khopade" loading="lazy"></div>
       <div class="card about-text reveal">
         <p>I am a QA Engineer at <b style="color:#fff">InstaPlex Solutions Pvt. Ltd.</b>, Pune. I test four live multi-tenant SaaS web apps: CRM, hotel and event booking, partner management and real-estate.</p>
         <p>I write test cases module by module and report defects with clear steps and screenshots. I also build automation in Selenium (Java) and Playwright (TypeScript), and test REST APIs for security and role permissions.</p>
@@ -270,7 +289,7 @@
       <p>Open to QA / SDET roles. I reply to every message.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:shivanimohankhopade710@gmail.com">✉️ Email me</a>
-        <a class="btn" href="https://linkedin.com/in/shivani-khopade-a65049357" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn" href="https://linkedin.com/in/shivani-khopade-a65049357" target="_blank" rel="noopener">💼 LinkedIn</a><a class="btn" href="https://github.com/shivanikhopade03" target="_blank" rel="noopener">🐙 GitHub</a>
         <a class="btn" href="Shivani_Khopade_Resume.pdf" download>📄 Resume</a>
       </div>
     </div>
@@ -307,7 +326,7 @@
   function resize() {
     const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    group.position.x = w > 860 ? 4.3 : 0; baseY = w > 860 ? 0 : -4.6; group.scale.setScalar(w > 860 ? .9 : .55);
+    group.position.x = w > 860 ? 3.9 : 0; baseY = w > 860 ? 0 : -5.2; group.scale.setScalar(w > 860 ? 1.05 : .5);
   }
   addEventListener('resize', resize); resize();
 
